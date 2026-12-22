@@ -11,15 +11,17 @@ const router = createRouter({
   routes: import.meta.hot ? [] : routes,
 })
 
+let removeRoutes: (() => void)[] = []
 if (import.meta.hot) {
-  const removeRoutes = []
 
   for (const route of routes) {
     removeRoutes.push(router.addRoute(route))
   }
 }
 if (import.meta.hot) {
-  import.meta.hot?.accept('./routes.ts', ({ routes }) => {
+  import.meta.hot.accept('./routes.ts', (updated) => {
+    if (!updated) return
+    const { routes } = updated
     for (const removeRoute of removeRoutes) removeRoute()
     removeRoutes = []
     for (const route of routes) {

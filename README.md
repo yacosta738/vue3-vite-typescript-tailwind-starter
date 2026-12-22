@@ -15,10 +15,10 @@
 
 ## Project setup and usage
 
-Install dependencies:
+Use Node.js 24 and install the locked dependencies:
 
 ```
-npm install
+npm ci
 ```
 
 Run development server:
@@ -43,6 +43,13 @@ Lint and fix:
 
 ```
 npm run lint:fix
+```
+
+Run end-to-end tests against the production build:
+
+```sh
+npm exec cypress -- install
+npm run test:ci
 ```
 
 ## Contributing
